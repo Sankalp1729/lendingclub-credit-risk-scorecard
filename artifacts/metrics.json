@@ -1,0 +1,43 @@
+{
+  "dataset": "LendingClub LoanStats3a",
+  "eligible_loans": 37178,
+  "development_loans": 22896,
+  "validation_loans": 6591,
+  "holdout_loans": 7691,
+  "validation_start": "2011-05",
+  "holdout_start": "2011-09",
+  "holdout_end": "2011-12",
+  "simulated_rejects_training": 6133,
+  "holdout_default_rate": 0.17266935379014434,
+  "holdout": {
+    "accepted_only": {
+      "auc": 0.7234120948669738,
+      "ks": 0.33144411687296094,
+      "gini": 0.44682418973394755,
+      "brier": 0.12954716303103433
+    },
+    "fuzzy_parceling": {
+      "auc": 0.7234091363095001,
+      "ks": 0.33145760789504086,
+      "gini": 0.4468182726190002,
+      "brier": 0.12916353421398183
+    },
+    "xgboost_accepted_only": {
+      "auc": 0.7213708085524559,
+      "ks": 0.32693764212910104,
+      "gini": 0.4427416171049119,
+      "brier": 0.12991108778112617
+    }
+  },
+  "score_psi": 0.02249070967273588,
+  "loss_given_default": 0.5,
+  "validation_loss_limit": 0.06,
+  "holdout_policy": {
+    "cutoff": 0.24354822034644544,
+    "approval_rate": 0.8283708230399168,
+    "approved_principal_share": 0.7437878379771767,
+    "expected_loss_rate": 0.06090118146189259,
+    "realized_loss_proxy_rate": 0.06402375087748459
+  },
+  "mlflow_tracked": true
+}
