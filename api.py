@@ -1,12 +1,12 @@
-from functools import lru_cache
+from os import environ
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from model_artifact import ModelIntegrityError, load_model
 from scorecard import FEATURES
 
 app = FastAPI(title="Credit Risk Scorecard", version="1.0")
@@ -35,9 +35,12 @@ class Loan(BaseModel):
     emp_length: str | None = None
 
 
-@lru_cache
 def bundle():
-    return joblib.load(Path(__file__).resolve().parent / "artifacts" / "scorecard.joblib")
+    path = Path(environ.get("CREDIT_MODEL_ARTIFACT", "artifacts/scorecard.joblib"))
+    try:
+        return load_model(Path(__file__).resolve().parent / path)
+    except ModelIntegrityError as error:
+        raise HTTPException(503, "The scorecard model failed integrity verification.") from error
 
 
 @app.get("/health")

@@ -11,6 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score, roc_curve
 from xgboost import XGBClassifier
 
+from model_artifact import write_manifest
 from scorecard import FEATURES, NUMERIC, WeightOfEvidence
 
 ROOT = Path(__file__).resolve().parent
@@ -142,6 +143,7 @@ def main():
                "holdout_policy": loan_policy(test.loan_amnt, test_scores, test.default, cutoff),
                "mlflow_tracked": not args.skip_mlflow}
     joblib.dump({"woe": woe, "model": scorecard, "cutoff": cutoff}, OUT / "scorecard.joblib")
+    write_manifest(OUT / "scorecard.joblib")
     example = json.loads(test[FEATURES].iloc[[0]].to_json(orient="records"))[0]
     (OUT / "example.json").write_text(json.dumps(example, indent=2), encoding="utf-8")
     (OUT / "metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
