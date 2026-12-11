@@ -1,7 +1,7 @@
 *
 !Dockerfile
-!requirements-serve.txt
+!requirements-serve-lock.txt
 !api.py
 !scorecard.py
-!artifacts/
-!artifacts/scorecard.joblib
+!model_artifact.py
+!smoke_train.py
