@@ -1,0 +1,16 @@
+feature,default_log_odds_coefficient,observed_sign,expected_non_positive
+loan_amnt,-0.9318456497515373,negative,True
+annual_inc,-1.3651072631297398,negative,True
+dti,-0.40497836870669135,negative,True
+delinq_2yrs,-1.148069263183566,negative,True
+inq_last_6mths,-1.0871815696338527,negative,True
+open_acc,-0.44334060816548215,negative,True
+pub_rec,-0.8740681134752305,negative,True
+revol_bal,-1.352300904914314,negative,True
+revol_util,-0.9356511296421648,negative,True
+total_acc,-0.5900817191515413,negative,True
+term,-0.9795657506682379,negative,True
+home_ownership,-0.4155244014214105,negative,True
+verification_status,-0.11876941355756737,negative,True
+purpose,-1.0342431503807594,negative,True
+emp_length,-0.7953452669155825,negative,True

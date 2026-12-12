@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python.exe",
+    "stage_b2_report.py",
+    "--run",
+    "runtime/stage-b2-2026-12-11_234222/evaluation",
+    "--output",
+    "reports/stage-b2-2026-12-11"
+  ],
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "packages": {
+    "matplotlib": "3.8.2"
+  },
+  "fit_git_commit": "f5255c4b0a9b3edd92ae4b6157edf351f687ade4",
+  "evaluation_receipt_sha256": "1ec14329d6013f7ddaf3b9138ae95df09a586ffec6ba26bc5018279f774d23e3",
+  "generated_at_utc": "2026-12-11T18:21:49.565858+00:00",
+  "report_file_sha256": {
+    "calibration-reliability.csv": "3edc21c09b7462aa533219b4b6747fbe999264202132f2c8d399a5aec3af96eb",
+    "calibration.png": "22b413db8380aece5b45e1750cc503de5a102ce724630191d102cddb447b6113",
+    "coefficients.csv": "7a16ca89ff807ffc2f055b262160440908d2b64c08e709aaccb448e8870b3139",
+    "feature-psi.csv": "dbc73936b5b0a755aef387c58e6bd508c3856865c3eff573d8a072ba2af44d15",
+    "information-value.csv": "d271b1ae1d6fc2c3ba2fd4d77b38d66fe69ea1fee618ef4ec6dd2e5583e2114d",
+    "loss-policy-sweep.csv": "36d49391036c159d8f5df9008684f157b335a0e8259ee80e7594a1351f4a440c",
+    "monotonic-woe.csv": "e0b794016cbd4dc147707c2bfae969ad14750f83081124eface0ab0544abfeaf",
+    "monthly-stability.csv": "c66fdb2384ea68a0773d115d2a2355421723fc3b4eb0c45ad4d1b105deca8ad7",
+    "summary.json": "ea98ce45065245eca920fbe0574192a240539fda6cf2b738463a452fbacf32ac"
+  }
+}

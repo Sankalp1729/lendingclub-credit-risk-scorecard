@@ -1,0 +1,12 @@
+feature,direction,spearman_with_default,initial_ordered_bins,final_ordered_bins,separate_missing_bin,monotonic
+loan_amnt,descending,0.023761137982538563,7,3,False,True
+annual_inc,ascending,-0.06508062815825448,7,6,False,True
+dti,descending,0.03437086813892557,7,5,False,True
+delinq_2yrs,descending,0.009853966578241715,3,3,False,True
+inq_last_6mths,descending,0.07252165138077254,5,5,False,True
+open_acc,ascending,-0.024923965162790353,7,4,False,True
+pub_rec,descending,0.06340702719974294,2,2,False,True
+revol_bal,descending,0.008965995505813085,7,3,False,True
+revol_util,descending,0.08926839439911635,7,6,True,True
+total_acc,ascending,-0.03221273862731438,7,4,False,True
+term,descending,0.15542439556392645,3,2,False,True

@@ -1,0 +1,786 @@
+{
+  "provenance": {
+    "dataset": "LendingClub LoanStats3a",
+    "study_status": "retrospective",
+    "command": [
+      "python.exe",
+      "-u",
+      "stage_b2.py",
+      "--output",
+      "runtime/stage-b2-2026-12-11_234222/evaluation"
+    ],
+    "git_commit": "f5255c4b0a9b3edd92ae4b6157edf351f687ade4",
+    "started_at_utc": "2026-12-11T18:12:43.770285+00:00",
+    "protocol": {
+      "path": "protocols/stage-b2-v2.json",
+      "commit": "58bf0cdbd34924f8b50e4faa0b91702a6a9b54c4",
+      "sha256": "33bc5d4d692836acde754fdf2d45ff95134bdcd3bed36efd697e0facb316c51f"
+    },
+    "input": {
+      "archive": "LoanStats3a.zip",
+      "url": "https://raw.githubusercontent.com/ChicagoBoothML/DATA___LendingClub/master/LoanStats3a.csv.zip",
+      "sha256": "9729896a84b5290fcae3a6b94e4d57a46738e75844e5c0ec19b3717033ad43ad",
+      "manifest_sha256": "235730eb2649ef5c6e9502a7397e02f1b7f33bd8eaf923756fed44c5a0113d02"
+    },
+    "seeds": {
+      "development_mask": 42,
+      "bootstrap": 73042
+    },
+    "environment": {
+      "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "lock": "requirements-lock.txt",
+      "lock_sha256": "b693548da1397d10f4e2e3d743784938c8978f082a3eca95bbd3deca912c109d",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.1.0",
+        "scipy": "1.11.4",
+        "scikit-learn": "1.3.2",
+        "joblib": "1.5.3"
+      }
+    }
+  },
+  "split": {
+    "validation_start": "2011-05",
+    "holdout_start": "2011-09",
+    "holdout_end": "2011-12",
+    "rule": "Use earlier issue months for development, May to August 2011 for validation, and September to December 2011 inclusive for the previously evaluated holdout.",
+    "expected_counts": {
+      "development": 22896,
+      "validation": 6591,
+      "holdout": 7691
+    }
+  },
+  "accepted_development": 16763,
+  "simulated_rejects_development": 6133,
+  "development_information_value": [
+    {
+      "feature": "term",
+      "information_value": 0.17394146156763657,
+      "fitted_bins": 2
+    },
+    {
+      "feature": "revol_util",
+      "information_value": 0.07577922330500562,
+      "fitted_bins": 7
+    },
+    {
+      "feature": "purpose",
+      "information_value": 0.07499604271785228,
+      "fitted_bins": 14
+    },
+    {
+      "feature": "inq_last_6mths",
+      "information_value": 0.049649923382353134,
+      "fitted_bins": 5
+    },
+    {
+      "feature": "annual_inc",
+      "information_value": 0.03876767546015279,
+      "fitted_bins": 6
+    },
+    {
+      "feature": "pub_rec",
+      "information_value": 0.02858744635925813,
+      "fitted_bins": 2
+    },
+    {
+      "feature": "loan_amnt",
+      "information_value": 0.01869196575677439,
+      "fitted_bins": 3
+    },
+    {
+      "feature": "emp_length",
+      "information_value": 0.015028770880750218,
+      "fitted_bins": 12
+    },
+    {
+      "feature": "total_acc",
+      "information_value": 0.014911660978760465,
+      "fitted_bins": 4
+    },
+    {
+      "feature": "open_acc",
+      "information_value": 0.01256984883965658,
+      "fitted_bins": 4
+    },
+    {
+      "feature": "verification_status",
+      "information_value": 0.011660083948735158,
+      "fitted_bins": 3
+    },
+    {
+      "feature": "dti",
+      "information_value": 0.011645217629526035,
+      "fitted_bins": 5
+    },
+    {
+      "feature": "home_ownership",
+      "information_value": 0.0028912403783118218,
+      "fitted_bins": 5
+    },
+    {
+      "feature": "revol_bal",
+      "information_value": 0.0020880528694478314,
+      "fitted_bins": 3
+    },
+    {
+      "feature": "delinq_2yrs",
+      "information_value": 0.0009413097417057541,
+      "fitted_bins": 3
+    }
+  ],
+  "coefficient_sign_audit": [
+    {
+      "feature": "loan_amnt",
+      "default_log_odds_coefficient": -0.9318456497515373,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "annual_inc",
+      "default_log_odds_coefficient": -1.3651072631297398,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "dti",
+      "default_log_odds_coefficient": -0.40497836870669135,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "delinq_2yrs",
+      "default_log_odds_coefficient": -1.148069263183566,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "inq_last_6mths",
+      "default_log_odds_coefficient": -1.0871815696338527,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "open_acc",
+      "default_log_odds_coefficient": -0.44334060816548215,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "pub_rec",
+      "default_log_odds_coefficient": -0.8740681134752305,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "revol_bal",
+      "default_log_odds_coefficient": -1.352300904914314,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "revol_util",
+      "default_log_odds_coefficient": -0.9356511296421648,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "total_acc",
+      "default_log_odds_coefficient": -0.5900817191515413,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "term",
+      "default_log_odds_coefficient": -0.9795657506682379,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "home_ownership",
+      "default_log_odds_coefficient": -0.4155244014214105,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "verification_status",
+      "default_log_odds_coefficient": -0.11876941355756737,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "purpose",
+      "default_log_odds_coefficient": -1.0342431503807594,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    },
+    {
+      "feature": "emp_length",
+      "default_log_odds_coefficient": -0.7953452669155825,
+      "observed_sign": "negative",
+      "expected_non_positive": true
+    }
+  ],
+  "monotonic_woe_audit": [
+    {
+      "feature": "loan_amnt",
+      "direction": "descending",
+      "spearman_with_default": 0.023761137982538563,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 3,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "annual_inc",
+      "direction": "ascending",
+      "spearman_with_default": -0.06508062815825448,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 6,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "dti",
+      "direction": "descending",
+      "spearman_with_default": 0.03437086813892557,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 5,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "delinq_2yrs",
+      "direction": "descending",
+      "spearman_with_default": 0.009853966578241715,
+      "initial_ordered_bins": 3,
+      "final_ordered_bins": 3,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "inq_last_6mths",
+      "direction": "descending",
+      "spearman_with_default": 0.07252165138077254,
+      "initial_ordered_bins": 5,
+      "final_ordered_bins": 5,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "open_acc",
+      "direction": "ascending",
+      "spearman_with_default": -0.024923965162790353,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 4,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "pub_rec",
+      "direction": "descending",
+      "spearman_with_default": 0.06340702719974294,
+      "initial_ordered_bins": 2,
+      "final_ordered_bins": 2,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "revol_bal",
+      "direction": "descending",
+      "spearman_with_default": 0.008965995505813085,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 3,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "revol_util",
+      "direction": "descending",
+      "spearman_with_default": 0.08926839439911635,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 6,
+      "separate_missing_bin": true,
+      "monotonic": true
+    },
+    {
+      "feature": "total_acc",
+      "direction": "ascending",
+      "spearman_with_default": -0.03221273862731438,
+      "initial_ordered_bins": 7,
+      "final_ordered_bins": 4,
+      "separate_missing_bin": false,
+      "monotonic": true
+    },
+    {
+      "feature": "term",
+      "direction": "descending",
+      "spearman_with_default": 0.15542439556392645,
+      "initial_ordered_bins": 3,
+      "final_ordered_bins": 2,
+      "separate_missing_bin": false,
+      "monotonic": true
+    }
+  ],
+  "model_comparison": {
+    "fuzzy_parceling": {
+      "auc": 0.7252226136985471,
+      "ks": 0.33552739955579036,
+      "gini": 0.45044522739709425,
+      "brier": 0.12884743020790368
+    },
+    "accepted_only": {
+      "auc": 0.7251940932045011,
+      "ks": 0.33807862283646606,
+      "gini": 0.45038818640900224,
+      "brier": 0.1292429135881445
+    }
+  },
+  "fuzzy_minus_accepted_auc": 2.8520494046002653e-05,
+  "fuzzy_bootstrap_95_percent": {
+    "auc": {
+      "lower": 0.7110793157407415,
+      "upper": 0.7403010128338429
+    },
+    "ks": {
+      "lower": 0.31443859033445065,
+      "upper": 0.36941116244471073
+    },
+    "gini": {
+      "lower": 0.4221586314814829,
+      "upper": 0.4806020256676857
+    }
+  },
+  "calibration": {
+    "observed_default_rate": 0.17266935379014434,
+    "mean_predicted_pd": 0.15496235317912896,
+    "raw_brier": 0.12884743020790368,
+    "grouped_brier": 0.1298893320249874,
+    "reliability": 0.0009660320705148956,
+    "resolution": 0.013931348097365792,
+    "uncertainty": 0.1428546480518383,
+    "raw_minus_grouped": -0.001041901817083718
+  },
+  "score_psi": 0.024852746914745642,
+  "feature_psi": [
+    {
+      "feature": "verification_status",
+      "psi": 0.13942145064441083,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "purpose",
+      "psi": 0.1176786782015906,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "emp_length",
+      "psi": 0.054898606243354214,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "loan_amnt",
+      "psi": 0.04461098586693512,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "revol_util",
+      "psi": 0.043853052894213096,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "revol_bal",
+      "psi": 0.024614064001893973,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "term",
+      "psi": 0.02423545838912534,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "dti",
+      "psi": 0.02057219716570048,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "home_ownership",
+      "psi": 0.01979570182133803,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "open_acc",
+      "psi": 0.012959117621152132,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "total_acc",
+      "psi": 0.012893141021019858,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "annual_inc",
+      "psi": 0.006855084578672504,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "inq_last_6mths",
+      "psi": 0.0031569440283413337,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "pub_rec",
+      "psi": 0.002131228412103752,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    },
+    {
+      "feature": "delinq_2yrs",
+      "psi": 0.0016027432172920886,
+      "development_neutral_fallback_count": 0,
+      "holdout_neutral_fallback_count": 0
+    }
+  ],
+  "monthly_stability": [
+    {
+      "issue_month": "2011-09",
+      "loans": 1853,
+      "defaults": 294,
+      "default_rate": 0.1586616297895305,
+      "auc": 0.7269988174872258,
+      "ks": 0.3342082182456048,
+      "gini": 0.45399763497445167
+    },
+    {
+      "issue_month": "2011-10",
+      "loans": 1884,
+      "defaults": 300,
+      "default_rate": 0.1592356687898089,
+      "auc": 0.7020664983164984,
+      "ks": 0.3164393939393939,
+      "gini": 0.40413299663299673
+    },
+    {
+      "issue_month": "2011-11",
+      "loans": 2007,
+      "defaults": 329,
+      "default_rate": 0.1639262580966617,
+      "auc": 0.7513150696842023,
+      "ks": 0.40015795327336423,
+      "gini": 0.5026301393684045
+    },
+    {
+      "issue_month": "2011-12",
+      "loans": 1947,
+      "defaults": 405,
+      "default_rate": 0.20801232665639446,
+      "auc": 0.7148772637747993,
+      "ks": 0.33037421338329254,
+      "gini": 0.42975452754959864
+    }
+  ],
+  "expected_loss_primary": {
+    "assumed_lgd": 0.5,
+    "validation_expected_loss_budget": 0.06,
+    "validation": {
+      "cutoff": 0.2414558413515208,
+      "approval_rate": 0.8268851464117737,
+      "approved_principal_share": 0.7401530849521512,
+      "expected_loss_rate": 0.05999461018185333,
+      "realized_loss_proxy_rate": 0.059590620467870226
+    },
+    "holdout": {
+      "cutoff": 0.2414558413515208,
+      "approval_rate": 0.8200494083994279,
+      "approved_principal_share": 0.7289822333796981,
+      "expected_loss_rate": 0.060567041774203904,
+      "realized_loss_proxy_rate": 0.06179282080740478
+    }
+  },
+  "loss_policy_sensitivity": [
+    {
+      "assumed_lgd": 0.4,
+      "validation_expected_loss_budget": 0.04,
+      "validation": {
+        "cutoff": 0.18093588216979775,
+        "approval_rate": 0.7079350629646488,
+        "approved_principal_share": 0.6062237123015596,
+        "expected_loss_rate": 0.03999262926629693,
+        "realized_loss_proxy_rate": 0.03668748223547389
+      },
+      "holdout": {
+        "cutoff": 0.18093588216979775,
+        "approval_rate": 0.7096606423091926,
+        "approved_principal_share": 0.6074630116346847,
+        "expected_loss_rate": 0.04145890005885407,
+        "realized_loss_proxy_rate": 0.04188750912569163
+      }
+    },
+    {
+      "assumed_lgd": 0.4,
+      "validation_expected_loss_budget": 0.05,
+      "validation": {
+        "cutoff": 0.2559175905850843,
+        "approval_rate": 0.847822788651191,
+        "approved_principal_share": 0.770004070573439,
+        "expected_loss_rate": 0.04999541276106362,
+        "realized_loss_proxy_rate": 0.05024316253537766
+      },
+      "holdout": {
+        "cutoff": 0.2559175905850843,
+        "approval_rate": 0.8418931218307112,
+        "approved_principal_share": 0.7597957880294687,
+        "expected_loss_rate": 0.05052980521764482,
+        "realized_loss_proxy_rate": 0.05161577999704349
+      }
+    },
+    {
+      "assumed_lgd": 0.4,
+      "validation_expected_loss_budget": 0.06,
+      "validation": {
+        "cutoff": 0.3456744735394238,
+        "approval_rate": 0.9384008496434532,
+        "approved_principal_share": 0.9016255338575832,
+        "expected_loss_rate": 0.05999889437419605,
+        "realized_loss_proxy_rate": 0.05980860374890822
+      },
+      "holdout": {
+        "cutoff": 0.3456744735394238,
+        "approval_rate": 0.9383695228188792,
+        "approved_principal_share": 0.9020494847616983,
+        "expected_loss_rate": 0.061350599061026856,
+        "realized_loss_proxy_rate": 0.06573646231914232
+      }
+    },
+    {
+      "assumed_lgd": 0.4,
+      "validation_expected_loss_budget": 0.07,
+      "validation": {
+        "cutoff": 0.5833302961849746,
+        "approval_rate": 0.996358670914884,
+        "approved_principal_share": 0.9941609620065027,
+        "expected_loss_rate": 0.06998879167197357,
+        "realized_loss_proxy_rate": 0.06982020662544042
+      },
+      "holdout": {
+        "cutoff": 0.5833302961849746,
+        "approval_rate": 0.9981796905473931,
+        "approved_principal_share": 0.9974848332446019,
+        "expected_loss_rate": 0.0713330661297695,
+        "realized_loss_proxy_rate": 0.07840536853003054
+      }
+    },
+    {
+      "assumed_lgd": 0.4,
+      "validation_expected_loss_budget": 0.08,
+      "validation": {
+        "cutoff": 0.7391847820323425,
+        "approval_rate": 1.0,
+        "approved_principal_share": 1.0,
+        "expected_loss_rate": 0.07107802828700266,
+        "realized_loss_proxy_rate": 0.07096950959655601
+      },
+      "holdout": {
+        "cutoff": 0.7391847820323425,
+        "approval_rate": 0.9998699778962423,
+        "approved_principal_share": 0.9999644899067163,
+        "expected_loss_rate": 0.07180984447147544,
+        "realized_loss_proxy_rate": 0.0786969489959625
+      }
+    },
+    {
+      "assumed_lgd": 0.5,
+      "validation_expected_loss_budget": 0.04,
+      "validation": {
+        "cutoff": 0.12476487309411691,
+        "approval_rate": 0.5245031103019269,
+        "approved_principal_share": 0.43209802404879777,
+        "expected_loss_rate": 0.039995399745980306,
+        "realized_loss_proxy_rate": 0.035361567417278576
+      },
+      "holdout": {
+        "cutoff": 0.12476487309411691,
+        "approval_rate": 0.5089065141073983,
+        "approved_principal_share": 0.4203805840279283,
+        "expected_loss_rate": 0.04166338762155886,
+        "realized_loss_proxy_rate": 0.03721867929439561
+      }
+    },
+    {
+      "assumed_lgd": 0.5,
+      "validation_expected_loss_budget": 0.05,
+      "validation": {
+        "cutoff": 0.18093588216979775,
+        "approval_rate": 0.7079350629646488,
+        "approved_principal_share": 0.6062237123015596,
+        "expected_loss_rate": 0.04999078658287116,
+        "realized_loss_proxy_rate": 0.04585935279434237
+      },
+      "holdout": {
+        "cutoff": 0.18093588216979775,
+        "approval_rate": 0.7096606423091926,
+        "approved_principal_share": 0.6074630116346847,
+        "expected_loss_rate": 0.05182362507356759,
+        "realized_loss_proxy_rate": 0.05235938640711453
+      }
+    },
+    {
+      "assumed_lgd": 0.5,
+      "validation_expected_loss_budget": 0.06,
+      "validation": {
+        "cutoff": 0.2414558413515208,
+        "approval_rate": 0.8268851464117737,
+        "approved_principal_share": 0.7401530849521512,
+        "expected_loss_rate": 0.05999461018185333,
+        "realized_loss_proxy_rate": 0.059590620467870226
+      },
+      "holdout": {
+        "cutoff": 0.2414558413515208,
+        "approval_rate": 0.8200494083994279,
+        "approved_principal_share": 0.7289822333796981,
+        "expected_loss_rate": 0.060567041774203904,
+        "realized_loss_proxy_rate": 0.06179282080740478
+      }
+    },
+    {
+      "assumed_lgd": 0.5,
+      "validation_expected_loss_budget": 0.07,
+      "validation": {
+        "cutoff": 0.3053749060184988,
+        "approval_rate": 0.9066909421939008,
+        "approved_principal_share": 0.8523245089806814,
+        "expected_loss_rate": 0.06998478998556171,
+        "realized_loss_proxy_rate": 0.06846598358276772
+      },
+      "holdout": {
+        "cutoff": 0.3053749060184988,
+        "approval_rate": 0.9014432453517098,
+        "approved_principal_share": 0.8461423938958412,
+        "expected_loss_rate": 0.07098708840658408,
+        "realized_loss_proxy_rate": 0.0761219966364193
+      }
+    },
+    {
+      "assumed_lgd": 0.5,
+      "validation_expected_loss_budget": 0.08,
+      "validation": {
+        "cutoff": 0.39657993105123707,
+        "approval_rate": 0.9658625398270368,
+        "approved_principal_share": 0.9450206445973118,
+        "expected_loss_rate": 0.07999135250701883,
+        "realized_loss_proxy_rate": 0.08118800227320486
+      },
+      "holdout": {
+        "cutoff": 0.39657993105123707,
+        "approval_rate": 0.9694448056169549,
+        "approved_principal_share": 0.9513448592958585,
+        "expected_loss_rate": 0.08226504962355231,
+        "realized_loss_proxy_rate": 0.08945321809950448
+      }
+    },
+    {
+      "assumed_lgd": 0.6,
+      "validation_expected_loss_budget": 0.04,
+      "validation": {
+        "cutoff": 0.0956242694141448,
+        "approval_rate": 0.3717190107722652,
+        "approved_principal_share": 0.29756949574364056,
+        "expected_loss_rate": 0.03999193160561594,
+        "realized_loss_proxy_rate": 0.035087156036940126
+      },
+      "holdout": {
+        "cutoff": 0.0956242694141448,
+        "approval_rate": 0.3354570276947081,
+        "approved_principal_share": 0.27411161637736026,
+        "expected_loss_rate": 0.04164051471101507,
+        "realized_loss_proxy_rate": 0.03816831398138375
+      }
+    },
+    {
+      "assumed_lgd": 0.6,
+      "validation_expected_loss_budget": 0.05,
+      "validation": {
+        "cutoff": 0.1327105558682073,
+        "approval_rate": 0.5593991807009558,
+        "approved_principal_share": 0.4636403619364192,
+        "expected_loss_rate": 0.04998903780576496,
+        "realized_loss_proxy_rate": 0.045145061975974975
+      },
+      "holdout": {
+        "cutoff": 0.1327105558682073,
+        "approval_rate": 0.548953322064751,
+        "approved_principal_share": 0.4552570194248101,
+        "expected_loss_rate": 0.05207083745940691,
+        "realized_loss_proxy_rate": 0.048757342842797445
+      }
+    },
+    {
+      "assumed_lgd": 0.6,
+      "validation_expected_loss_budget": 0.06,
+      "validation": {
+        "cutoff": 0.18093588216979775,
+        "approval_rate": 0.7079350629646488,
+        "approved_principal_share": 0.6062237123015596,
+        "expected_loss_rate": 0.059988943899445396,
+        "realized_loss_proxy_rate": 0.05503122335321084
+      },
+      "holdout": {
+        "cutoff": 0.18093588216979775,
+        "approval_rate": 0.7096606423091926,
+        "approved_principal_share": 0.6074630116346847,
+        "expected_loss_rate": 0.0621883500882811,
+        "realized_loss_proxy_rate": 0.06283126368853743
+      }
+    },
+    {
+      "assumed_lgd": 0.6,
+      "validation_expected_loss_budget": 0.07,
+      "validation": {
+        "cutoff": 0.2314935864374685,
+        "approval_rate": 0.8100439993931118,
+        "approved_principal_share": 0.7197179873965766,
+        "expected_loss_rate": 0.06999954841747276,
+        "realized_loss_proxy_rate": 0.0681789542999882
+      },
+      "holdout": {
+        "cutoff": 0.2314935864374685,
+        "approval_rate": 0.8069171759199064,
+        "approved_principal_share": 0.7126439079410037,
+        "expected_loss_rate": 0.07109409206060817,
+        "realized_loss_proxy_rate": 0.07251067071595299
+      }
+    },
+    {
+      "assumed_lgd": 0.6,
+      "validation_expected_loss_budget": 0.08,
+      "validation": {
+        "cutoff": 0.2841697170544527,
+        "approval_rate": 0.88271885905022,
+        "approved_principal_share": 0.8170855581308937,
+        "expected_loss_rate": 0.07999120158890687,
+        "realized_loss_proxy_rate": 0.07963061869364393
+      },
+      "holdout": {
+        "cutoff": 0.2841697170544527,
+        "approval_rate": 0.8784293329866077,
+        "approved_principal_share": 0.8118651584434059,
+        "expected_loss_rate": 0.08131317782896834,
+        "realized_loss_proxy_rate": 0.08531671989313451
+      }
+    }
+  ]
+}

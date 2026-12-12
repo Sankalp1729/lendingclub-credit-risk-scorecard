@@ -1,0 +1,43 @@
+{
+  "verified_at_utc": "2026-12-11T18:17:33.497617+00:00",
+  "command": [
+    "python.exe",
+    "runtime/stage-b2-2026-12-11_234222/draft/verify_fitted_api.py",
+    "--run",
+    "runtime/stage-b2-2026-12-11_234222/evaluation",
+    "--output",
+    "runtime/stage-b2-2026-12-11_234222/api-demo.json"
+  ],
+  "evaluation_commit": "f5255c4b0a9b3edd92ae4b6157edf351f687ade4",
+  "model_sha256": "30f3721029dbed069cf31363314f8ddec7bc958a98b44fddba6065fb41bdb22b",
+  "data_basis": "synthetic request to fitted historical scorecard",
+  "request": {
+    "loan_amnt": 9500,
+    "annual_inc": 65000,
+    "dti": 14.5,
+    "term": 36
+  },
+  "response": {
+    "probability_of_default": 0.3048052152497975,
+    "score": 443,
+    "approved_in_demo": false,
+    "reason_codes": [
+      {
+        "code": "REVOL_UTIL",
+        "feature": "revol_util",
+        "points_contribution": -57.14787784275168
+      },
+      {
+        "code": "EMP_LENGTH",
+        "feature": "emp_length",
+        "points_contribution": -32.1676561493918
+      },
+      {
+        "code": "ANNUAL_INC",
+        "feature": "annual_inc",
+        "points_contribution": -3.442008431437919
+      }
+    ]
+  },
+  "point_table_and_reason_codes": "pass"
+}
