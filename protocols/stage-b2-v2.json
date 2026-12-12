@@ -1,0 +1,50 @@
+{
+  "id": "lendingclub-stage-b2-v2",
+  "frozen_on": "2026-12-11",
+  "input_manifest": "data-sources.json",
+  "study_status": "retrospective",
+  "cohort": "The same historically funded LoanStats3a loans with Fully Paid or Charged Off final status. Charged Off is the default proxy. This is a snapshot reconstruction without as-of outcome-availability dates.",
+  "split": {
+    "validation_start": "2011-05",
+    "holdout_start": "2011-09",
+    "holdout_end": "2011-12",
+    "rule": "Use earlier issue months for development, May to August 2011 for validation, and September to December 2011 inclusive for the previously evaluated holdout.",
+    "expected_counts": {"development": 22896, "validation": 6591, "holdout": 7691}
+  },
+  "woe": {
+    "initial_quantiles": [0.1, 0.2, 0.4, 0.6, 0.8, 0.9],
+    "pseudocount_per_class_per_fitted_bin": 0.5,
+    "monotone_direction": "On simulated accepted development loans, compute the Spearman correlation of each finite numeric feature with the binary charge-off flag. A positive correlation selects descending good-over-bad WOE. Zero, negative or undefined selects ascending.",
+    "merge_rule": "Start with deduplicated quantile cuts and right-closed intervals with open tails. Remove an empty interval by merging it with its left neighbor when available, otherwise its right neighbor. Then repeatedly merge the leftmost adjacent violating numeric pair, using the summed raw counts and a fresh 0.5 pseudocount per class, until the sequence is monotonic. A difference within 1e-12 is a tie. Missing numeric values remain a separate bin when observed. Categoricals retain their learned levels and missing bin without imposing an order. Unseen categories and unobserved missing bins map to neutral WOE zero.",
+    "iv_rule": "On simulated accepted development only, sum (smoothed good share minus smoothed bad share) times good-over-bad WOE over fitted bins. A sign audit expects a non-positive WOE logistic coefficient for default log-odds, with 1e-10 for near-zero. Report reversals without altering the fit."
+  },
+  "model": {
+    "seed": 42,
+    "primary": "monotone fuzzy-parceling WOE logistic",
+    "comparison": "monotone accepted-only WOE logistic",
+    "rule": "Reuse the historical simulated acceptance rule, logistic regression, 1.25 inferred-risk multiplier and 0.35 fuzzy row weight. Fit bins and both models on development only. Holdout results cannot change the primary model, binning, fingerprints or policy.",
+    "points": {"base_points": 600, "base_good_to_bad_odds": 20, "points_to_double_odds": 50},
+    "reason_codes": "Use each feature's unrounded point contribution relative to neutral WOE zero. Return up to three strictly negative contributions ordered from most negative, with ties in FEATURES order. The intercept and zero contributions do not produce reason codes."
+  },
+  "calibration": {
+    "bins": 10,
+    "rule": "Fixed equal-width probability bins from zero to one. Report counts, mean PD and default rate, plus raw Brier, grouped Brier, Murphy reliability, resolution, uncertainty and raw minus grouped as the within-bin adjustment."
+  },
+  "stability": {
+    "psi_pseudocount": 0.5,
+    "rule": "Report AUC and KS for each holdout issue month using the fixed fuzzy model. Compare full development and holdout distributions using fixed WOE bins per feature and a separate neutral unseen bucket where encountered. Also report score PSI using development quantiles as in the earlier study."
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 73042,
+    "confidence": 0.95,
+    "rule": "Within each holdout issue month, resample loans with replacement and preserve that month's sample size. Concatenate monthly draws, recompute AUC, max(TPR-FPR) KS and Gini=2*AUC-1, and use linear percentile intervals. Inference is conditional on frozen fits and the observed month mix."
+  },
+  "decision": {
+    "loss_budgets": [0.04, 0.05, 0.06, 0.07, 0.08],
+    "lgd_values": [0.4, 0.5, 0.6],
+    "primary_budget": 0.06,
+    "primary_lgd": 0.5,
+    "rule": "For each budget and assumed LGD, select the highest approved validation principal among all distinct validation PD cutoffs, with complete tied-score groups. Expected loss / approved principal is LGD times principal-weighted PD. If no group fits, reject all. Freeze every cutoff before calculating holdout outcomes and reuse it without adjustment. Realised loss is a proxy using the charge-off flag times assumed LGD and origination principal."
+  }
+}

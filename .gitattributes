@@ -1,0 +1,5 @@
+/protocols/*.json text eol=lf
+/artifacts/scorecard_points.csv text eol=lf
+/reports/stage-b2-*/*.json text eol=lf
+/reports/stage-b2-*/*.csv text eol=lf
+/reports/stage-b2-*/*.png binary
