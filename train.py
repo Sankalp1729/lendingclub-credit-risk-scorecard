@@ -48,24 +48,31 @@ def metrics(target, predicted):
 def psi(reference, observed):
     cuts = np.unique(np.quantile(reference, np.arange(.1, 1, .1)))
     edges = [-np.inf, *cuts, np.inf]
-    counts = [np.histogram(sample, edges)[0] + .5 for sample in (reference, observed)]
-    base, recent = [count / count.sum() for count in counts]
-    return float(((recent - base) * np.log(recent / base)).sum()), pd.DataFrame({
+    counts = [np.histogram(sample, edges)[0] for sample in (reference, observed)]
+    base, recent, contributions = psi_contributions(*counts)
+    return float(contributions.sum()), pd.DataFrame({
         "lower_bound": edges[:-1], "upper_bound": edges[1:],
         "development_share": base, "holdout_share": recent,
     })
 
 
-def loan_policy(amount, probability, target, cutoff):
-    approved = probability <= cutoff
+def psi_contributions(reference, observed, pseudocount=.5):
+    base, recent = [np.asarray(count, dtype=float) + pseudocount for count in (reference, observed)]
+    base /= base.sum()
+    recent /= recent.sum()
+    return base, recent, (recent - base) * np.log(recent / base)
+
+
+def loan_policy(amount, probability, target, cutoff, *, lgd=LGD):
+    approved = probability <= cutoff if cutoff is not None else np.zeros(len(probability), dtype=bool)
     principal = amount[approved].sum()
     return {
-        "cutoff": float(cutoff),
+        "cutoff": float(cutoff) if cutoff is not None else None,
         "approval_rate": float(approved.mean()),
         "approved_principal_share": float(principal / amount.sum()),
-        "expected_loss_rate": float(LGD * (probability[approved] * amount[approved]).sum() / principal)
+        "expected_loss_rate": float(lgd * (probability[approved] * amount[approved]).sum() / principal)
         if principal else None,
-        "realized_loss_proxy_rate": float(LGD * (target[approved] * amount[approved]).sum() / principal)
+        "realized_loss_proxy_rate": float(lgd * (target[approved] * amount[approved]).sum() / principal)
         if principal else None,
     }
 
@@ -81,6 +88,27 @@ def track(rows, training_count):
             mlflow.log_metrics(results)
 
 
+def fit_scorecards(train, *, seed=SEED, monotonic=False, quantiles=None):
+    # Limit the experiment to approval-selection bias with known holdout labels.
+    burden = train.loan_amnt.div(train.annual_inc.clip(lower=1000)).fillna(.25)
+    approval_probability = expit(2.4 - .075 * train.dti.fillna(16) - 2 * burden)
+    approved = np.random.default_rng(seed).random(len(train)) < approval_probability
+    accepted = train[approved]
+    rejected = train[~approved]
+    options = {} if quantiles is None else {"quantiles": quantiles}
+    woe = WeightOfEvidence().fit(accepted, accepted.default, monotonic=monotonic, **options)
+    features = woe.transform(accepted)
+    baseline = LogisticRegression(max_iter=1000).fit(features, accepted.default)
+    rejected_features = woe.transform(rejected)
+    inferred = np.clip(baseline.predict_proba(rejected_features)[:, 1] * 1.25, .001, .999)
+    # Fuzzy parceling represents each inferred label as two weighted outcomes.
+    expanded = pd.concat([features, rejected_features, rejected_features], ignore_index=True)
+    labels = np.r_[accepted.default, np.ones(len(rejected)), np.zeros(len(rejected))]
+    weights = np.r_[np.ones(len(accepted)), .35 * inferred, .35 * (1 - inferred)]
+    scorecard = LogisticRegression(max_iter=1000).fit(expanded, labels, sample_weight=weights)
+    return woe, baseline, scorecard, accepted
+
+
 def main():
     parser = argparse.ArgumentParser(description="Train and evaluate the LendingClub scorecard.")
     parser.add_argument("--skip-mlflow", action="store_true")
@@ -91,22 +119,8 @@ def main():
     train = data[data.issued < validation_date]
     validation = data[(data.issued >= validation_date) & (data.issued < test_date)]
     test = data[data.issued >= test_date]
-    # Limit the experiment to approval-selection bias with known holdout labels.
-    burden = train.loan_amnt.div(train.annual_inc.clip(lower=1000)).fillna(.25)
-    approval_probability = expit(2.4 - .075 * train.dti.fillna(16) - 2 * burden)
-    approved = np.random.default_rng(SEED).random(len(train)) < approval_probability
-    accepted = train[approved]
-    rejected = train[~approved]
-    woe = WeightOfEvidence().fit(accepted, accepted.default)
+    woe, baseline, scorecard, accepted = fit_scorecards(train)
     features = woe.transform(accepted)
-    baseline = LogisticRegression(max_iter=1000).fit(features, accepted.default)
-    rejected_features = woe.transform(rejected)
-    inferred = np.clip(baseline.predict_proba(rejected_features)[:, 1] * 1.25, .001, .999)
-    # Fuzzy parceling represents each inferred label as two weighted outcomes.
-    expanded = pd.concat([features, rejected_features, rejected_features], ignore_index=True)
-    labels = np.r_[accepted.default, np.ones(len(rejected)), np.zeros(len(rejected))]
-    weights = np.r_[np.ones(len(accepted)), .35 * inferred, .35 * (1 - inferred)]
-    scorecard = LogisticRegression(max_iter=1000).fit(expanded, labels, sample_weight=weights)
     benchmark = XGBClassifier(n_estimators=240, max_depth=3, learning_rate=.04,
                               min_child_weight=15, random_state=SEED, n_jobs=3)
     benchmark.fit(features, accepted.default)
@@ -137,7 +151,7 @@ def main():
                "development_loans": len(train), "validation_loans": len(validation), "holdout_loans": len(test),
                "validation_start": validation_date.strftime("%Y-%m"),
                "holdout_start": test_date.strftime("%Y-%m"), "holdout_end": test.issued.max().strftime("%Y-%m"),
-               "simulated_rejects_training": len(rejected), "holdout_default_rate": float(test.default.mean()),
+               "simulated_rejects_training": len(train) - len(accepted), "holdout_default_rate": float(test.default.mean()),
                "holdout": comparison, "score_psi": score_psi, "loss_given_default": LGD,
                "validation_loss_limit": LOSS_LIMIT,
                "holdout_policy": loan_policy(test.loan_amnt, test_scores, test.default, cutoff),

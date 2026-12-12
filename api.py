@@ -1,13 +1,12 @@
 from os import environ
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from model_artifact import ModelIntegrityError, load_model
-from scorecard import FEATURES
+from scorecard import FEATURES, adverse_reasons, point_contributions, score_points
 
 app = FastAPI(title="Credit Risk Scorecard", version="1.0")
 
@@ -35,6 +34,19 @@ class Loan(BaseModel):
     emp_length: str | None = None
 
 
+class ReasonCode(BaseModel):
+    code: str
+    feature: str
+    points_contribution: float
+
+
+class ScoreResult(BaseModel):
+    probability_of_default: float
+    score: int
+    approved_in_demo: bool
+    reason_codes: list[ReasonCode]
+
+
 def bundle():
     path = Path(environ.get("CREDIT_MODEL_ARTIFACT", "artifacts/scorecard.joblib"))
     try:
@@ -49,16 +61,17 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/score")
+@app.post("/score", response_model=ScoreResult)
 def score(loan: Loan):
     artifact = bundle()
     values = artifact["woe"].transform(pd.DataFrame([loan.model_dump()], columns=FEATURES))
-    probability = float(artifact["model"].predict_proba(values)[0, 1])
-    # 600 points at good:bad odds of 20:1 and 50 points to double those odds.
-    odds = (1 - probability) / max(probability, 1e-12)
-    points = round(600 + 50 * np.log2(max(odds, 1e-12) / 20))
-    return {"probability_of_default": probability, "score": int(points),
-            "approved_in_demo": probability <= artifact["cutoff"]}
+    model = artifact["model"]
+    probability = float(model.predict_proba(values)[0, 1])
+    contributions = point_contributions(values.iloc[0].to_numpy(), model.coef_[0])
+    cutoff = artifact["cutoff"]
+    return {"probability_of_default": probability, "score": score_points(probability),
+            "approved_in_demo": cutoff is not None and probability <= cutoff,
+            "reason_codes": adverse_reasons(FEATURES, contributions)}
 
 
 @app.get("/", include_in_schema=False)
